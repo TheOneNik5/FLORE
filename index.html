@@ -471,7 +471,8 @@ select.input{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast b{color:#E9C7BE;font-weight:500}
 .cookie{position:fixed;left:20px;bottom:20px;z-index:110;width:min(390px,calc(100vw - 40px));background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 34px 70px -36px rgba(30,24,20,.6);display:none}
-.cookie.show{display:block;animation:pop .35s ease}
+.cookie.show{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .cookie p{font-size:12.5px;line-height:1.55;color:#5A5148;margin-bottom:16px}
 .cookie p a{text-decoration:underline;text-underline-offset:3px}
 .cookie-cta{display:flex;gap:8px;flex-wrap:wrap}
@@ -497,6 +498,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=
   .val:nth-child(3){border-left:0;padding-left:0}
 }
 @media (max-width:960px){
+  body{overflow-x:clip}
   .nav{display:none}
   .only-mob{display:grid}
   .hdr-in{height:70px;gap:14px}
@@ -508,15 +510,15 @@ select.input{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=
   .usp-item{padding:22px 18px}
   .usp-item:nth-child(3){border-left:0;padding-left:0}
   .usp-item:nth-child(n+3){border-top:1px solid var(--line2)}
-  .day{grid-template-columns:1fr}
-  .day-media{min-height:380px;aspect-ratio:4/3}
-  .pick{grid-template-columns:1fr}
-  .split,.about-hero,.pdp,.cart-layout,.acc-layout,.custom-layout{grid-template-columns:1fr}
+  .day{grid-template-columns:minmax(0,1fr)}
+  .day-media{min-height:0;height:320px;aspect-ratio:auto;width:100%}
+  .pick{grid-template-columns:minmax(0,1fr)}
+  .split,.about-hero,.pdp,.cart-layout,.acc-layout,.custom-layout{grid-template-columns:minmax(0,1fr)}
   .pdp{gap:28px}
-  .split-media{min-height:380px;aspect-ratio:4/3}
-  .about-hero .media{aspect-ratio:4/3.4}
+  .split-media{min-height:0;height:320px;aspect-ratio:auto;width:100%}
+  .about-hero .media{min-height:0;height:320px;aspect-ratio:auto}
   .custom-side{position:static}
-  .custom-side .media{aspect-ratio:16/9}
+  .custom-side .media{aspect-ratio:auto;height:220px}
   .summary{position:static}
   .filters{grid-template-columns:1fr 1fr}
   .revs{grid-template-columns:1fr}
@@ -532,6 +534,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=
   .topbar{font-size:10px;letter-spacing:.04em}
   .hero h1{font-size:clamp(38px,11vw,52px)}
   .hero-media{min-height:0;aspect-ratio:4/4.8}
+  .day-media,.split-media,.about-hero .media{height:260px;min-height:0}
   .hero-meta{gap:0}
   .hero-meta li{flex:1 1 30%;padding:10px 0 !important;border-left:0 !important;border-top:1px solid var(--line2)}
   .hero-meta li:nth-child(-n+3){border-top:0}
@@ -647,7 +650,7 @@ select.input{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=
     </div>
     <div class="ftr-bot">
       <span>© 2026 FLORE · Студия флористики</span>
-      <span><a href="#" data-open="privacy">Политика конфиденциальности</a> &nbsp;·&nbsp; <a href="#" data-open="offer">Публичная оферта</a> &nbsp;·&nbsp; <a href="#" data-open="cookies">Настроить cookies</a> &nbsp;·&nbsp; <a href="#" data-open="tilda">Как перенести на Tilda</a></span>
+      <span><a href="#" data-open="privacy">Политика конфиденциальности</a> &nbsp;·&nbsp; <a href="#" data-open="offer">Публичная оферта</a> &nbsp;·&nbsp; <a href="#" data-open="cookies">Настроить cookies</a></span>
     </div>
   </div>
 </footer>
@@ -747,45 +750,6 @@ select.input{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns=
       <li>Претензии по качеству цветов принимаем в течение 24 часов с приложением фотографии букета.</li>
     </ul>
     <p style="margin-top:22px;font-size:11.5px;color:var(--muted)">Редакция от 24 декабря 2026 г.</p>
-  </div>
-</div>
-
-<div class="modal" id="mTilda" role="dialog" aria-modal="true" aria-label="Как перенести сайт на Tilda">
-  <div class="modal-bg" data-close></div>
-  <div class="modal-panel wide">
-    <button class="modal-x" data-close aria-label="Закрыть">×</button>
-    <h2>Как перенести сайт на Tilda</h2>
-    <p>Этот прототип повторяет структуру из технического задания и визуальный язык из концепции. Ниже — карта сборки: какие блоки Tilda отвечают за каждый раздел. Номера блоков зависят от версии Tilda, поэтому ищите по названию в библиотеке блоков.</p>
-    <h3>Главная</h3>
-    <ul>
-      <li>Шапка: блок «Шапка сайта» с логотипом, меню, поиском, избранным, кабинетом и корзиной.</li>
-      <li>Первый экран: «Обложка» или Zero Block — фото, заголовок «Цветы, которые говорят за вас», две кнопки.</li>
-      <li>Полоса преимуществ и «Букет дня»: Zero Block или «Текстовый блок + галерея».</li>
-      <li>Категории и популярные букеты: «Каталог товаров» (Tilda Store) с выводом категорий и товаров.</li>
-      <li>Быстрый подбор: форма с кнопками-чипами (валидация через «Сбор данных» / встроенный скрипт).</li>
-      <li>Отзывы: блок «Отзывы». Подвал: «Подвал сайта».</li>
-    </ul>
-    <h3>Каталог и карточка товара</h3>
-    <ul>
-      <li>Каталог: Tilda Store — «Каталог товаров» с категориями, фильтрами по цене, цвету и поводу и сортировкой.</li>
-      <li>Карточка: системная страница товара Tilda Store: галерея, состав, размеры, уход, варианты, добавление в корзину и избранное.</li>
-      <li>Оформление заказа: системная корзина и страница оформления заказа, поле «Открытка», выбор даты и интервала, способ оплаты, чекбокс согласия.</li>
-    </ul>
-    <h3>Остальные страницы</h3>
-    <ul>
-      <li>О студии: Zero Block + галерея, блок «Команда», блок «Цифры».</li>
-      <li>Доставка и оплата: Zero Block, таблица зон, блок «Вопросы и ответы», калькулятор доставки.</li>
-      <li>Индивидуальный заказ: форма «Сбор данных» с загрузкой файла-референса и выбором палитры.</li>
-      <li>Контакты: карта (Яндекс.Карты), текстовый блок, кнопки мессенджеров, форма обратной связи.</li>
-      <li>Личный кабинет: системный «Личный кабинет» Tilda Store; история заказов и избранное формируются автоматически.</li>
-    </ul>
-    <h3>Что подключить в настройках</h3>
-    <ul>
-      <li>Шрифты: Cormorant Garamond и Manrope (Google Fonts) в разделе «Настройки сайта → Шрифты».</li>
-      <li>Цвета: молочный #F7F4EF, бордо #6A3F48, пудровая роза #C9969A, шалфей #B9C2AD.</li>
-      <li>Онлайн-оплата: ЮKassa или СБП; уведомления о заказах — в Telegram/WhatsApp.</li>
-      <li>Аналитика: Яндекс.Метрика; cookie-баннер — встроенный или через Zero Block.</li>
-    </ul>
   </div>
 </div>
 
@@ -2239,7 +2203,7 @@ function openOverlay(name){
     if(a) a.checked = !!ck.analytics;
     if(ad) ad.checked = !!ck.ads;
   }
-  var map = { privacy:'mPrivacy', offer:'mOffer', tilda:'mTilda', cookies:'mCookies' };
+  var map = { privacy:'mPrivacy', offer:'mOffer', cookies:'mCookies' };
   var id = map[name]; if(!id) return;
   document.getElementById(id).classList.add('open');
   syncLock();
@@ -2529,18 +2493,3 @@ else { init(); }
 </script>
 </body>
 </html>
-
-<style>
-/* mobile fit: keep tall media from forcing horizontal overflow */
-@media (max-width:960px){
-  body{overflow-x:clip}
-  .day,.pick,.split,.about-hero,.pdp,.cart-layout,.acc-layout,.custom-layout{grid-template-columns:minmax(0,1fr)}
-  .day-media,.split-media{min-height:0;height:320px;width:100%;aspect-ratio:auto}
-  .about-hero .media{min-height:0;height:320px}
-  .custom-side .media{aspect-ratio:auto;height:220px}
-  .hero-media{min-height:0}
-}
-@media (max-width:640px){
-  .day-media,.split-media,.about-hero .media{height:260px}
-}
-</style>
